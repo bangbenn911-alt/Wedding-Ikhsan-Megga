@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Ikhsan & Megga</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * { scroll-behavior: smooth; }
+        :root { --primary: #c5a059; --bg-body: #000; --text-main: #fff; }
+        .light-mode { --bg-body: #fdfaf3; --text-main: #2c2c2c; }
+
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg-body); color: var(--text-main); overflow: hidden; transition: background 0.5s, color 0.5s; }
+        .font-wedding { font-family: 'Dancing Script', cursive; }
+        .font-elegant { font-family: 'Playfair Display', serif; }
+        
+        /* BACKGROUND TUNGGAL & FIXED */
+        #main-content {
+            background-image: url(https://ia801904.us.archive.org/8/items/img-20260510-wa-0053/IMG-20260510-WA0053.jpg);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        .bg-section { 
+            position: relative; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 80px 20px; 
+            background: transparent !important;
+            overflow: hidden;
+        }
+
+        .overlay { background: rgba(0, 0, 0, 0.65); position: absolute; inset: 0; z-index: 1; transition: 0.5s; }
+        .light-mode .overlay { background: rgba(255, 255, 255, 0.75); }
+        .content { z-index: 10; text-align: center; width: 100%; max-width: 800px; }
+
+        /* Floating Buttons */
+        .float-btn { position: fixed; bottom: 25px; z-index: 1000; width: 50px; height: 50px; display: none; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.4); transition: 0.3s; }
+        #music-btn { right: 25px; background: var(--primary); color: white; }
+        #theme-btn { right: 85px; background: #444; color: white; }
+
+        /* Mawar Falling Animation */
+        #rose-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 99; }
+        .rose-leaf { position: absolute; font-size: 20px; filter: drop-shadow(0 0 5px rgba(255,0,0,0.5)); animation: fall linear infinite; }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg) translateX(50px); opacity: 0; }
+        }
+
+        /* Envelope */
+        #envelope { position: fixed; inset: 0; z-index: 100; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url(https://ia903207.us.archive.org/11/items/img-20260510-wa-0054/IMG-20260510-WA0054.jpg); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; transition: transform 1.5s cubic-bezier(0.77, 0, 0.175, 1); }
+        .opened-envelope { transform: translateY(-100%); }
+        #envelope .content { display: flex; flex-direction: column; height: 100%; justify-content: space-between; padding-top: 10vh; padding-bottom: 10vh; }
+
+        .couple-img { width: 180px; height: 180px; border-radius: 50%; border: 4px solid var(--primary); margin: 0 auto 20px; object-fit: cover; box-shadow: 0 0 20px rgba(197, 160, 89, 0.5); }
+        .gold-card { border: 1px solid rgba(197, 160, 89, 0.4); padding: 35px; border-radius: 30px; background: rgba(255,255,255,0.07); backdrop-filter: blur(12px); position: relative; }
+        .light-mode .gold-card { background: rgba(0,0,0,0.05); color: #2c2c2c; }
+
+        .input-custom { width: 100%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 12px; border-radius: 10px; color: white; outline: none; margin-bottom: 15px; }
+        .light-mode .input-custom { background: rgba(0,0,0,0.05); border-color: rgba(0,0,0,0.1); color: #000; }
+    </style>
+</head>
+<body>
+
+    <div id="rose-container"></div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://ia600501.us.archive.org/26/items/barbara-streisand-i-finally-found-someone-bryan-adams-mc_202605/Barbara%20Streisand-%20I%20Finally%20Found%20Someone%20%28Bryan%20Adams%29-mc.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="theme-btn" class="float-btn" onclick="toggleTheme()">🌓</div>
+    <div id="music-btn" class="float-btn" onclick="toggleMusic()">🎵</div>
+
+    <div id="envelope">
+        <div class="content px-4" data-aos="zoom-in">
+            <h2 class="font-elegant text-xl tracking-[0.4em] uppercase text-amber-200 -mt-10 mb-auto">The Wedding Of</h2>
+            <h1 class="font-wedding text-7xl md:text-8xl text-white mt-[40vh] mb-auto">Ikhsan & Megga</h1>
+            <button onclick="openInvitation()" class="bg-amber-600 text-white px-12 py-4 rounded-full font-bold animate-bounce tracking-widest shadow-lg mt-10">📩 BUKA UNDANGAN</button>
+        </div>
+    </div>
+
+    <main id="main-content" class="hidden">
+        
+        <section class="bg-section">
+            <div class="overlay"></div>
+            <div class="content" data-aos="fade-down" data-aos-duration="2000">
+                <h2 class="font-wedding text-6xl md:text-8xl text-amber-500 mb-4">Ikhsan & Megga</h2>
+                <div class="w-24 h-1 bg-amber-500 mx-auto mb-6" data-aos="stretch-x"></div>
+                <p class="font-elegant text-2xl tracking-[0.3em] italic">06 Juni 2026</p>
+            </div>
+        </section>
+
+        <section class="bg-section">
+            <div class="overlay"></div>
+            <div class="content px-6" data-aos="zoom-in-up">
+                <div class="gold-card">
+                    <h3 class="text-4xl mb-8 text-amber-200 font-elegant" data-aos="fade-down">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</h3>
+                    <p class="italic text-lg md:text-xl leading-relaxed font-elegant px-4" data-aos="fade-up" data-aos-delay="300">
+                        "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+                    </p>
+                    <p class="mt-8 font-bold text-amber-500 tracking-widest text-sm" data-aos="fade-up" data-aos-delay="500">— QS. AR-RUM: 21</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-section">
+            <div class="overlay"></div>
+            <div class="content grid md:grid-cols-2 gap-16 px-4">
+                <div data-aos="fade-right" data-aos-duration="1500">
+                    <img src="https://placecats.com/300/300" class="couple-img">
+                    <h4 class="font-wedding text-4xl text-amber-400 mb-2">Muhammad Ikhsan Ramadani</h4>
+                    <p class="text-sm opacity-80">Putra ke 2 dari Bapak X & Ibu Y</p>
+                </div>
+                <div data-aos="fade-left" data-aos-duration="1500" data-aos-delay="300">
+                    <img src="https://placecats.com/301/301" class="couple-img">
+                    <h4 class="font-wedding text-4xl text-amber-400 mb-2">Megga Herlinda</h4>
+                    <p class="text-sm opacity-80">Putri kedua dari Bapak Bambang Hermanto & Ibu Elly Laksmi Setyawati</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-section">
+            <div class="overlay"></div>
+            <div class="content px-6" data-aos="flip-left" data-aos-duration="2000">
+                <div class="max-w-md mx-auto gold-card overflow-hidden">
+                    <h2 class="font-wedding text-4xl text-amber-500 mb-8">Konfirmasi Kehadiran</h2>
+                    <form id="rsvpForm">
+                        <input type="text" placeholder="Nama Lengkap" class="input-custom" required>
+                        <div class="text-left mb-4">
+                            <label class="text-xs text-amber-500 uppercase tracking-widest mb-2 block">Kehadiran</label>
+                            <select class="input-custom bg-black/50" required>
+                                <option value="" disabled selected>Pilih Kehadiran</option>
+                                <option value="Hadir" class="text-black">✨ Saya Akan Hadir</option>
+                                <option value="Tidak Hadir" class="text-black">🙏 Berhalangan Hadir</option>
+                            </select>
+                        </div>
+                        <textarea placeholder="Ucapan & Doa Restu" class="input-custom" rows="3" required></textarea>
+                        <button type="submit" class="w-full bg-amber-600 py-4 rounded-xl font-bold tracking-widest text-white hover:bg-amber-700 transition">
+                            KIRIM PESAN ➡️
+                        </button>
+                    </form>
+                    <div id="successOverlay" class="hidden absolute inset-0 bg-amber-950/95 flex flex-col items-center justify-center text-center p-6 scale-0 transition-all duration-500">
+                        <span class="text-5xl mb-4">✅</span>
+                        <h3 class="font-wedding text-3xl text-white">Terima Kasih!</h3>
+                        <p class="text-sm text-white/70 mt-2">Pesan Anda telah kami terima.</p>
+                        <button type="button" onclick="resetForm()" class="mt-4 underline text-xs text-white/50">Kirim lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-section">
+            <div class="overlay"></div>
+            <div class="content px-6" data-aos="zoom-in-up" data-aos-duration="1500">
+                <h2 class="font-wedding text-5xl text-amber-500 mb-10">Kado Digital</h2>
+                <div class="bg-white/10 backdrop-blur-md p-10 rounded-[2rem] border border-white/20 mx-auto max-w-sm shadow-2xl">
+                    <div class="bg-white p-6 rounded-2xl mb-4 text-black text-left">
+                        <p class="text-[10px] font-bold text-gray-400 mb-1 tracking-widest text-right">BANK BCA</p>
+                        <p class="text-2xl font-bold text-amber-900 mb-1">6820738584</p>
+                        <p class="text-xs font-semibold">A/N Megga Herlinda</p>
+                    </div>
+                    <button onclick="copyToClipboard('6820738584')" class="bg-amber-600 text-white px-6 py-2 rounded-full font-bold text-xs uppercase tracking-widest hover:scale-110 transition active:scale-95">Salin No. Rekening</button>
+                    <p id="copyStatus" class="text-xs mt-2 text-amber-200 hidden">Berhasil disalin ke clipboard!</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // INISIALISASI AOS DENGAN EFEK HALUS
+        AOS.init({ 
+            duration: 1200,
+            once: false, // Animasi akan berulang setiap kali di-scroll ke atas/bawah
+            mirror: true
+        });
+
+        const audio = document.getElementById('bgMusic');
+        const envelope = document.getElementById('envelope');
+        const mainContent = document.getElementById('main-content');
+        const musicBtn = document.getElementById('music-btn');
+        const themeBtn = document.getElementById('theme-btn');
+        const rsvpForm = document.getElementById('rsvpForm');
+        const successOverlay = document.getElementById('successOverlay');
+
+        function toggleTheme() { document.body.classList.toggle('light-mode'); }
+
+        function createRose() {
+            const rose = document.createElement('div');
+            rose.classList.add('rose-leaf');
+            rose.innerHTML = '🌹';
+            rose.style.left = Math.random() * 100 + "vw";
+            rose.style.animationDuration = Math.random() * 3 + 4 + "s";
+            rose.style.opacity = Math.random();
+            document.getElementById('rose-container').appendChild(rose);
+            setTimeout(() => { rose.remove(); }, 6000);
+        }
+        setInterval(createRose, 400);
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const status = document.getElementById('copyStatus');
+                status.classList.remove('hidden');
+                setTimeout(() => status.classList.add('hidden'), 2500);
+            });
+        }
+
+        rsvpForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            successOverlay.classList.remove('hidden');
+            setTimeout(() => {
+                successOverlay.classList.remove('scale-0');
+                successOverlay.classList.add('scale-100');
+            }, 50);
+        });
+
+        function resetForm() {
+            successOverlay.classList.add('scale-0');
+            setTimeout(() => {
+                successOverlay.classList.add('hidden');
+                rsvpForm.reset();
+            }, 500);
+        }
+
+        function openInvitation() {
+            envelope.classList.add('opened-envelope');
+            audio.play().catch(() => console.log("Audio blocked"));
+            setTimeout(() => {
+                mainContent.classList.remove('hidden');
+                document.body.style.overflow = 'auto';
+                musicBtn.style.display = 'flex';
+                themeBtn.style.display = 'flex';
+                // Refresh AOS agar mendeteksi konten yang baru muncul
+                AOS.refresh();
+            }, 1000);
+        }
+
+        function toggleMusic() {
+            if (audio.paused) { audio.play(); musicBtn.innerText = "🎵"; } 
+            else { audio.pause(); musicBtn.innerText = "🔇"; }
+        }
+    </script>
+</body>
+</html>
